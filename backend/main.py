@@ -1,14 +1,36 @@
 import asyncio
 import datetime as dt
+import logging
+import os
 from urllib.parse import quote
 
 import httpx
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from starlette.responses import Response
+from starlette.responses import JSONResponse, Response
 
+
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
+logging.basicConfig(
+    level=getattr(logging, LOG_LEVEL, logging.INFO),
+    format="%(asctime)s %(levelname)s %(name)s %(message)s",
+)
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Elected Officials Lookup")
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.error(
+        "Unhandled %s while processing %s %s",
+        type(exc).__name__,
+        request.method,
+        request.url.path,
+        exc_info=(type(exc), exc, exc.__traceback__),
+    )
+    return JSONResponse(status_code=500, content={"detail": "Internal server error"})
+
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next) -> Response:
@@ -71,12 +93,13 @@ def official_from_legislator(leg: dict, term: dict) -> dict:
 
 
 async def lookup_geography(client: httpx.AsyncClient, zip_code: str) -> dict:
+    ZIP_ERROR_MSG = 'No location found for that ZIP code'
     zp_resp = await client.get(ZIPPOPOTAM.format(zip=zip_code), timeout=15)
     if zp_resp.status_code != 200:
-        raise HTTPException(status_code=404, detail="No location found for that ZIP code")
+        raise HTTPException(status_code=404, detail=ZIP_ERROR_MSG)
     places = zp_resp.json().get("places") or []
     if not places:
-        raise HTTPException(status_code=404, detail="No location found for that ZIP code")
+        raise HTTPException(status_code=404, detail=ZIP_ERROR_MSG)
 
     place = places[0]
     city = place.get("place name")
@@ -213,8 +236,9 @@ async def ballotwatch_get(client: httpx.AsyncClient, path: str) -> dict | None:
         resp = await client.get(f"{BALLOTWATCH}{path}", timeout=20)
         if resp.status_code == 200:
             return resp.json()
-    except httpx.HTTPError:
-        pass
+        logger.warning("BallotWatch returned %s for %s", resp.status_code, path)
+    except httpx.HTTPError as exc:
+        logger.warning("BallotWatch request failed for %s: %s", path, exc)
     return None
 
 
