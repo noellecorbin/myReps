@@ -1,3 +1,11 @@
+export const GROUPS = [
+  { key: 'TopPt1', label: 'Top 0.1%', color: '#7f1d1d' },
+  { key: 'RemainingTop1', label: 'Next 0.9% (rest of top 1%)', color: '#dc2626' },
+  { key: 'Next9', label: 'Next 9% (90th–99th pct)', color: '#d97706' },
+  { key: 'Next40', label: 'Next 40% (50th–90th pct)', color: '#2563eb' },
+  { key: 'Bottom50', label: 'Bottom 50%', color: '#16a34a' },
+] as const
+
 export function safeUrl(url: string | null | undefined): string | null {
   if (!url) return null
   try {

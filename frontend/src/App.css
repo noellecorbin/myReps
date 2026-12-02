@@ -336,6 +336,73 @@ h1 {
   color: #777;
 }
 
+/* Wealth division */
+.wealth-chart {
+  width: 100%;
+  height: auto;
+  border: 1px solid #e8e8ee;
+  border-radius: 8px;
+  background: #fff;
+  display: block;
+}
+
+.wealth-grid {
+  stroke: #ececf1;
+  stroke-width: 1;
+}
+
+.wealth-axis {
+  font-size: 11px;
+  fill: #888;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.wealth-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.wealth-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: #444;
+}
+
+.wealth-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.wealth-table {
+  margin-bottom: 0.5rem;
+}
+
+.delta-up {
+  color: #137333;
+  font-weight: 600;
+}
+
+.delta-down {
+  color: #c5221f;
+  font-weight: 600;
+}
+
+.wealth-note {
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.wealth-note a {
+  color: #1a56db;
+}
+
 .detail h3 {
   font-size: 1.05rem;
   margin: 1.5rem 0 0.5rem;

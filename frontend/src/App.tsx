@@ -36,7 +36,7 @@ function App() {
   const [selected, setSelected] = useState<string | null>(null)
   const [tab, setTab] = useState<'congress' | 'executive'>('congress')
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault()
     setLoading(true)
     setError(null)
