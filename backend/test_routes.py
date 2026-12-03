@@ -14,6 +14,7 @@ import httpx
 from fastapi import HTTPException
 
 import routes
+from services import demographics, legislators
 
 
 def run(coro):
@@ -51,38 +52,38 @@ def make_term(**overrides):
 class TestHelpers(unittest.TestCase):
     def test_term_is_current(self):
         today = dt.date.today().isoformat()
-        self.assertTrue(routes.term_is_current({"start": "2020-01-01", "end": today}))
-        self.assertTrue(routes.term_is_current({"start": today, "end": "2999-01-01"}))
-        self.assertFalse(routes.term_is_current({"start": "2020-01-01", "end": "2020-12-31"}))
-        self.assertFalse(routes.term_is_current({"start": "2999-01-01", "end": "2999-12-31"}))
+        self.assertTrue(legislators.term_is_current({"start": "2020-01-01", "end": today}))
+        self.assertTrue(legislators.term_is_current({"start": today, "end": "2999-01-01"}))
+        self.assertFalse(legislators.term_is_current({"start": "2020-01-01", "end": "2020-12-31"}))
+        self.assertFalse(legislators.term_is_current({"start": "2999-01-01", "end": "2999-12-31"}))
 
     def test_years_between(self):
-        self.assertEqual(routes.years_between("2020-01-01", "2022-01-01"), 2.0)
+        self.assertEqual(legislators.years_between("2020-01-01", "2022-01-01"), 2.0)
         self.assertEqual(
-            routes.years_between("2020-01-01", ""),
-            routes.years_between("2020-01-01", dt.date.today().isoformat()),
+            legislators.years_between("2020-01-01", ""),
+            legislators.years_between("2020-01-01", dt.date.today().isoformat()),
         )
-        self.assertEqual(routes.years_between("bad", "2020-01-01"), 0.0)
-        self.assertEqual(routes.years_between("2022-01-01", "2020-01-01"), 0.0)
+        self.assertEqual(legislators.years_between("bad", "2020-01-01"), 0.0)
+        self.assertEqual(legislators.years_between("2022-01-01", "2020-01-01"), 0.0)
 
     def test_quarter_bounds(self):
-        start, end = routes._quarter_bounds("2020:Q1")
+        start, end = demographics._quarter_bounds("2020:Q1")
         self.assertEqual((start, end), (dt.date(2020, 1, 1), dt.date(2020, 3, 31)))
-        start, end = routes._quarter_bounds("2021:Q4")
+        start, end = demographics._quarter_bounds("2021:Q4")
         self.assertEqual((start, end), (dt.date(2021, 10, 1), dt.date(2021, 12, 31)))
-        self.assertIsNone(routes._quarter_bounds("not-a-quarter"))
-        self.assertIsNone(routes._quarter_bounds("2020:Q5"))
+        self.assertIsNone(demographics._quarter_bounds("not-a-quarter"))
+        self.assertIsNone(demographics._quarter_bounds("2020:Q5"))
 
     def test_official_from_legislator(self):
         leg = make_legislator()
-        o = routes.official_from_legislator(leg, make_term())
+        o = legislators.official_from_legislator(leg, make_term())
         self.assertEqual(o["bioguide"], "A000001")
         self.assertEqual(o["name"], "Example Person")
         self.assertEqual(o["role"], "Representative")
         self.assertEqual(o["district"], 12)
         self.assertIn("A000001.jpg", o["photoUrl"])
 
-        sen = routes.official_from_legislator(leg, make_term(type="sen", district=None))
+        sen = legislators.official_from_legislator(leg, make_term(type="sen", district=None))
         self.assertEqual(sen["role"], "Senator")
 
     def test_build_term_history(self):
@@ -90,7 +91,7 @@ class TestHelpers(unittest.TestCase):
             make_term(start="2023-01-03", end="2025-01-03"),
             make_term(type="sen", district=None, start="2019-01-03", end="2023-01-03"),
         ])
-        history = routes.build_term_history(leg)
+        history = legislators.build_term_history(leg)
         self.assertEqual(len(history), 2)
         self.assertEqual(history[0]["chamber"], "Senate")  # sorted by start
         self.assertEqual(history[1]["chamber"], "House")
@@ -190,7 +191,7 @@ class TestRoutes(unittest.TestCase):
             )
 
         with patch.object(routes, "get_legislators", new=AsyncMock(return_value=[leg])), \
-             patch.object(routes, "_gather_bw", new=fake_gather):
+             patch.object(routes, "gather_bw", new=fake_gather):
             data = run(routes.get_official("a000001"))
         self.assertEqual(data["bioguide"], "A000001")
         self.assertEqual(data["votingStats"]["yea"], 90)
