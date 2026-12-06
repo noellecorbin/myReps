@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import Header from './components/Header'
+import Nav from './components/Nav'
 import OfficialDetail from './OfficialDetail'
 import ExecutivePage from './ExecutivePage'
 import { safeUrl } from './utils'
@@ -69,20 +71,8 @@ function App() {
 
   return (
     <main className="page">
-      <nav className="tabs">
-        <button
-          className={`tab${tab === 'congress' ? ' active' : ''}`}
-          onClick={() => setTab('congress')}
-        >
-          Congress (federal)
-        </button>
-        <button
-          className={`tab${tab === 'executive' ? ' active' : ''}`}
-          onClick={() => setTab('executive')}
-        >
-          Executive
-        </button>
-      </nav>
+      <Header />
+      <Nav tab={tab} onTabChange={setTab} />
 
       {tab === 'executive' ? (
         <ExecutivePage />
