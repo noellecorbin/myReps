@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import OfficialDetail from './OfficialDetail'
 import ZipLookup from './components/ZipLookup'
-import { API_BASE, safeUrl } from './utils'
+import { API_BASE, safeUrl, sanitize } from './utils'
 
 interface Official {
   bioguide: string | null
@@ -81,13 +81,15 @@ function RepsPage() {
         onSubmit={handleSubmit}
       />
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error">{sanitize(error)}</p>}
 
       {result && location && (
         <section>
           <h2 className="location">
-            {[location.city, location.stateAbbr].filter(Boolean).join(', ')}
-            {location.county ? ` — ${location.county}` : ''}
+            {[sanitize(location.city), sanitize(location.stateAbbr)]
+              .filter(Boolean)
+              .join(', ')}
+            {location.county ? ` — ${sanitize(location.county)}` : ''}
           </h2>
           <div className="cards">
             {result.officials.map((o) => (
@@ -105,19 +107,19 @@ function RepsPage() {
                 }}
               >
                 {o.photoUrl && (
-                  <img src={o.photoUrl} alt={o.name} className="photo" loading="lazy" />
+                  <img src={o.photoUrl} alt={sanitize(o.name)} className="photo" loading="lazy" />
                 )}
                 <div className="info">
-                  <h3>{o.name}</h3>
+                  <h3>{sanitize(o.name)}</h3>
                   <p className="role">
-                    {o.role}
+                    {sanitize(o.role)}
                     {o.district === 0
                       ? ' (At-Large)'
                       : o.district !== null && o.district !== undefined
-                        ? `, District ${o.district}`
+                        ? `, District ${sanitize(o.district)}`
                         : ''}
                   </p>
-                  {o.party && <p className="party">{o.party}</p>}
+                  {o.party && <p className="party">{sanitize(o.party)}</p>}
                   <div className="links">
                     {o.officialWebsite && (
                       <a

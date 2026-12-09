@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import WealthDivision from './WealthDivision'
-import { API_BASE, safeUrl } from './utils'
+import { API_BASE, safeUrl, sanitize } from './utils'
 
 interface Term {
   chamber: string
@@ -108,7 +108,7 @@ export default function OfficialDetail({
   }, [bioguide])
 
   if (loading) return <p className="muted">Loading…</p>
-  if (error) return <p className="error">{error}</p>
+  if (error) return <p className="error">{sanitize(error)}</p>
   if (!official) return null
 
   const stats = official.votingStats
@@ -131,21 +131,21 @@ export default function OfficialDetail({
 
       <header className="detail-header">
         {official.photoUrl && (
-          <img src={official.photoUrl} alt={official.name} className="photo large" />
+          <img src={official.photoUrl} alt={sanitize(official.name)} className="photo large" />
         )}
         <div>
-          <h2>{official.name}</h2>
+          <h2>{sanitize(official.name)}</h2>
           <p className="role">
-            {official.role}
+            {sanitize(official.role)}
             {official.district === 0
               ? ' (At-Large)'
               : official.district != null
-                ? `, District ${official.district}`
+                ? `, District ${sanitize(official.district)}`
                 : ''}
             {' — '}
-            {official.state}
+            {sanitize(official.state)}
           </p>
-          {official.party && <p className="party">{official.party}</p>}
+          {official.party && <p className="party">{sanitize(official.party)}</p>}
           <div className="links">
             {official.officialWebsite && (
               <a href={official.officialWebsite} target="_blank" rel="noreferrer">
@@ -178,7 +178,7 @@ export default function OfficialDetail({
         </div>
         {official.birthday && (
           <div className="fact">
-            <span className="fact-value">{formatDate(official.birthday)}</span>
+            <span className="fact-value">{sanitize(formatDate(official.birthday))}</span>
             <span className="fact-label">Born</span>
           </div>
         )}
@@ -213,15 +213,15 @@ export default function OfficialDetail({
         <tbody>
           {[...official.terms].reverse().map((t, i) => (
             <tr key={i} className={t.current ? 'current' : ''}>
-              <td>{t.chamber}</td>
+              <td>{sanitize(t.chamber)}</td>
               <td>
-                {t.state}
-                {t.district != null && t.district !== 0 ? `-${t.district}` : ''}
+                {sanitize(t.state)}
+                {t.district != null && t.district !== 0 ? `-${sanitize(t.district)}` : ''}
                 {t.district === 0 ? ' (At-Large)' : ''}
               </td>
-              <td>{t.party}</td>
-              <td>{formatDate(t.start)}</td>
-              <td>{t.current ? 'Present' : formatDate(t.end)}</td>
+              <td>{sanitize(t.party)}</td>
+              <td>{sanitize(formatDate(t.start))}</td>
+              <td>{t.current ? 'Present' : sanitize(formatDate(t.end))}</td>
               <td>{t.years}</td>
             </tr>
           ))}
@@ -254,18 +254,18 @@ export default function OfficialDetail({
         <ul className="votes">
           {official.recentVotes.map((v, i) => (
             <li key={i} className="vote">
-              <span className={`position ${positionClass(v.position)}`}>{v.position}</span>
+              <span className={`position ${positionClass(v.position)}`}>{sanitize(v.position)}</span>
               <div className="vote-body">
                 {v.billTitle ? (
                   <a href={v.billUrl ?? '#'} target="_blank" rel="noreferrer">
-                    {v.billTitle}
+                    {sanitize(v.billTitle)}
                   </a>
                 ) : (
                   <span className="muted">Roll call vote</span>
                 )}
                 <span className="vote-meta">
-                  {formatDate(v.date)}
-                  {v.policyArea ? ` · ${v.policyArea}` : ''}
+                  {sanitize(formatDate(v.date))}
+                  {v.policyArea ? ` · ${sanitize(v.policyArea)}` : ''}
                   {v.rollCallUrl && (
                     <>
                       {' · '}

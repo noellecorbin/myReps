@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { API_BASE, GROUPS } from './utils'
+import { API_BASE, GROUPS, sanitize } from './utils'
 
 interface WealthPoint {
   label: string
@@ -122,7 +122,7 @@ export default function ExecutiveWealthChart() {
                 height={H - PAD_T - PAD_B}
                 fill={i % 2 === 0 ? '#f4f4f8' : '#ececf2'}
               >
-                <title>{`${p.name} (${p.party}), ${p.start} – ${p.end ?? 'present'}`}</title>
+                <title>{sanitize(`${p.name} (${p.party}), ${p.start} – ${p.end ?? 'present'}`)}</title>
               </rect>
               <text
                 x={(x(a) + x(b)) / 2}
@@ -130,7 +130,7 @@ export default function ExecutiveWealthChart() {
                 className="wealth-axis"
                 textAnchor="middle"
               >
-                {label}
+                {sanitize(label)}
               </text>
             </g>
           )

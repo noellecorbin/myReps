@@ -1,3 +1,5 @@
+import DOMPurify from 'dompurify'
+
 export const API_BASE: string = import.meta.env.VITE_API_URL ?? '/api'
 
 export const GROUPS = [
@@ -7,6 +9,12 @@ export const GROUPS = [
   { key: 'Next40', label: 'Next 40% (50th–90th pct)', color: '#2563eb' },
   { key: 'Bottom50', label: 'Bottom 50%', color: '#16a34a' },
 ] as const
+
+export function sanitize(value: string | number | null | undefined): string {
+  if (value === null || value === undefined) return ''
+  const clean = DOMPurify.sanitize(String(value))
+  return new DOMParser().parseFromString(clean, 'text/html').body.textContent ?? ''
+}
 
 export function safeUrl(url: string | null | undefined): string | null {
   if (!url) return null

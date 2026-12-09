@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { API_BASE, safeUrl } from './utils'
+import { API_BASE, safeUrl, sanitize } from './utils'
 import ExecutiveWealthChart from './ExecutiveWealthChart'
 
 interface ExecutiveOfficial {
@@ -39,20 +39,20 @@ export default function ExecutivePage() {
       <p className="subtitle">
         The President and Vice President of the United States.
       </p>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error">{sanitize(error)}</p>}
       {!officials && !error && <p className="muted">Loading…</p>}
       {officials && (
         <div className="cards">
           {officials.map((o) => (
             <article key={o.name} className="card">
               {o.photoUrl && (
-                <img src={o.photoUrl} alt={o.name} className="photo" loading="lazy" />
+                <img src={o.photoUrl} alt={sanitize(o.name)} className="photo" loading="lazy" />
               )}
               <div className="info">
-                <h3>{o.name}</h3>
-                <p className="role">{o.role}</p>
+                <h3>{sanitize(o.name)}</h3>
+                <p className="role">{sanitize(o.role)}</p>
                 <p className="party">
-                  {o.party} · Term {o.term}
+                  {sanitize(o.party)} · Term {sanitize(o.term)}
                 </p>
                 <div className="links">
                   {o.officialWebsite && (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { API_BASE, GROUPS } from './utils'
+import { API_BASE, GROUPS, safeUrl, sanitize } from './utils'
 
 interface WealthPoint {
   label: string
@@ -158,7 +158,7 @@ export default function WealthDivision({
             className="wealth-axis"
             textAnchor="middle"
           >
-            {yearOf(points[i])}
+            {sanitize(yearOf(points[i]))}
           </text>
         ))}
         {paths.map((p) => (
@@ -201,7 +201,7 @@ export default function WealthDivision({
                       className="wealth-swatch"
                       style={{ background: g?.color ?? '#888' }}
                     />
-                    {g?.label ?? r.group}
+                    {sanitize(g?.label ?? r.group)}
                   </span>
                 </td>
                 <td>{fmtPct(r.start)}</td>
@@ -232,9 +232,9 @@ export default function WealthDivision({
 
       <p className="muted wealth-note">
         Share of U.S. household net worth, quarterly,{' '}
-        {yearOf(first)}–{yearOf(last)}. Source:{' '}
-        {data.source ? (
-          <a href={data.source} target="_blank" rel="noreferrer">
+        {sanitize(yearOf(first))}–{sanitize(yearOf(last))}. Source:{' '}
+        {safeUrl(data.source) ? (
+          <a href={safeUrl(data.source)!} target="_blank" rel="noreferrer">
             Federal Reserve Distributional Financial Accounts
           </a>
         ) : (
