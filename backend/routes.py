@@ -19,6 +19,7 @@ from services.legislators import (
     gather_bw,
     get_legislators,
     official_from_legislator,
+    sanitize_url,
     term_is_current,
 )
 
@@ -80,7 +81,7 @@ async def get_official(bioguide: str):
         if leg is None:
             raise HTTPException(status_code=404, detail="Official not found")
 
-        stats_resp, votes_resp = await gather_bw(client, bioguide)
+        member_resp, stats_resp, votes_resp = await gather_bw(client, bioguide)
 
     terms = leg.get("terms") or []
     current_terms = [t for t in terms if term_is_current(t)]
@@ -116,14 +117,19 @@ async def get_official(bioguide: str):
                     "position": v.get("position"),
                     "billId": bill.get("id"),
                     "billTitle": bill.get("title"),
-                    "billUrl": bill.get("source_url"),
+                    "billUrl": sanitize_url(bill.get("source_url")),
                     "policyArea": bill.get("policy_area"),
-                    "rollCallUrl": v.get("source_url"),
+                    "rollCallUrl": sanitize_url(v.get("source_url")),
                 }
             )
 
     name = leg.get("name") or {}
     ids = leg.get("id") or {}
+    member = (member_resp or {}).get("data") or {}
+
+    photo_url = sanitize_url(member.get("photo_url")) or (
+        f"https://unitedstates.github.io/images/congress/225x275/{bioguide}.jpg"
+    )
 
     return {
         "bioguide": bioguide,
@@ -135,18 +141,17 @@ async def get_official(bioguide: str):
         "party": (current or {}).get("party"),
         "state": (current or {}).get("state"),
         "district": (current or {}).get("district"),
-        "photoUrl": (
-            f"https://unitedstates.github.io/images/congress/225x275/{bioguide}.jpg"
-        ),
-        "officialWebsite": (current or {}).get("url"),
-        "contactUrl": (current or {}).get("contact_form"),
+        "photoUrl": photo_url,
+        "officialWebsite": sanitize_url((current or {}).get("url")),
+        "contactUrl": sanitize_url((current or {}).get("contact_form")),
         **official_demographics(leg),
         "totalYears": total_years,
         "terms": history,
         "votingStats": stats,
         "recentVotes": votes,
         "sources": {
-            "congress": f"https://www.congress.gov/member/{bioguide}",
+            "congress": sanitize_url(member.get("source_url"))
+            or f"https://www.congress.gov/member/{bioguide}",
             "wikipedia": (
                 f"https://en.wikipedia.org/wiki/{quote(ids['wikipedia'])}"
                 if ids.get("wikipedia")

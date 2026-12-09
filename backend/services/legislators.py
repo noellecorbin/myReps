@@ -1,6 +1,7 @@
 import asyncio
 import datetime as dt
 import logging
+from urllib.parse import urlparse
 
 import httpx
 
@@ -10,6 +11,18 @@ LEGISLATORS_URL = "https://unitedstates.github.io/congress-legislators/legislato
 BALLOTWATCH = "https://www.ballotwatch.io/api/v1"
 
 _legislators_cache: list[dict] | None = None
+
+
+def sanitize_url(url: str | None) -> str | None:
+    if not url or not isinstance(url, str):
+        return None
+    try:
+        parsed = urlparse(url.strip())
+    except ValueError:
+        return None
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return None
+    return url.strip()
 
 
 async def get_legislators(client: httpx.AsyncClient) -> list[dict]:
@@ -37,8 +50,8 @@ def official_from_legislator(leg: dict, term: dict) -> dict:
         "party": term.get("party"),
         "state": term.get("state"),
         "district": term.get("district"),
-        "officialWebsite": term.get("url"),
-        "contactUrl": term.get("contact_form"),
+        "officialWebsite": sanitize_url(term.get("url")),
+        "contactUrl": sanitize_url(term.get("contact_form")),
         "photoUrl": (
             f"https://unitedstates.github.io/images/congress/225x275/{bioguide}.jpg"
             if bioguide
@@ -89,6 +102,7 @@ async def ballotwatch_get(client: httpx.AsyncClient, path: str) -> dict | None:
 
 async def gather_bw(client: httpx.AsyncClient, bioguide: str):
     return await asyncio.gather(
+        ballotwatch_get(client, f"/members/{bioguide}"),
         ballotwatch_get(client, f"/members/{bioguide}/stats"),
         ballotwatch_get(client, f"/members/{bioguide}/votes?limit=50"),
     )

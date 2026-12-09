@@ -86,6 +86,23 @@ class TestHelpers(unittest.TestCase):
         sen = legislators.official_from_legislator(leg, make_term(type="sen", district=None))
         self.assertEqual(sen["role"], "Senator")
 
+    def test_sanitize_url(self):
+        self.assertEqual(
+            legislators.sanitize_url("https://example.gov/x"), "https://example.gov/x"
+        )
+        self.assertEqual(
+            legislators.sanitize_url("http://example.gov"), "http://example.gov"
+        )
+        for bad in [
+            "javascript:alert(1)",
+            "data:text/html,<script>alert(1)</script>",
+            "//example.gov/path",
+            "notaurl",
+            "",
+            None,
+        ]:
+            self.assertIsNone(legislators.sanitize_url(bad))
+
     def test_build_term_history(self):
         leg = make_legislator(terms=[
             make_term(start="2023-01-03", end="2025-01-03"),
@@ -183,11 +200,18 @@ class TestRoutes(unittest.TestCase):
 
         async def fake_gather(client, bioguide):
             return (
+                {"data": {"id": "A000001", "photo_url": "https://example.gov/p.jpg",
+                          "source_url": "https://example.gov/member"}},
                 {"data": {"stats": [{"congress": 118, "total_votes": 100,
                                      "yea_count": 90, "nay_count": 5,
                                      "present_count": 1, "not_voting_count": 4,
                                      "party_loyalty_pct": 95.0}]}},
-                {"data": []},
+                {"data": [
+                    {"voted_at": "2026-01-01", "position": "Yea",
+                     "source_url": "javascript:alert(1)",
+                     "bill": {"id": "b1", "title": "T",
+                              "source_url": "https://congress.gov/bill/1"}},
+                ]},
             )
 
         with patch.object(routes, "get_legislators", new=AsyncMock(return_value=[leg])), \
@@ -196,6 +220,11 @@ class TestRoutes(unittest.TestCase):
         self.assertEqual(data["bioguide"], "A000001")
         self.assertEqual(data["votingStats"]["yea"], 90)
         self.assertEqual(len(data["terms"]), 1)
+        self.assertEqual(data["photoUrl"], "https://example.gov/p.jpg")
+        self.assertEqual(data["sources"]["congress"], "https://example.gov/member")
+        vote = data["recentVotes"][0]
+        self.assertEqual(vote["billUrl"], "https://congress.gov/bill/1")
+        self.assertIsNone(vote["rollCallUrl"])
 
     def test_official_detail_404(self):
         with patch.object(routes, "get_legislators", new=AsyncMock(return_value=[make_legislator()])):
