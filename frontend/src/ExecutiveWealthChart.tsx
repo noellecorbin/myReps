@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { GROUPS } from './utils'
+import { API_BASE, GROUPS } from './utils'
 
 interface WealthPoint {
   label: string
@@ -41,7 +41,7 @@ export default function ExecutiveWealthChart() {
 
   useEffect(() => {
     const today = new Date().toISOString().slice(0, 10)
-    fetch(`/api/wealth-division?start=1989-01-01&end=${today}`)
+    fetch(`${API_BASE}/wealth-division?start=1989-01-01&end=${today}`)
       .then(async (res) => {
         const json = await res.json()
         if (!res.ok) throw new Error(json.detail || 'Failed to load')

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { safeUrl } from './utils'
+import { API_BASE, safeUrl } from './utils'
 import ExecutiveWealthChart from './ExecutiveWealthChart'
 
 interface ExecutiveOfficial {
@@ -17,7 +17,7 @@ export default function ExecutivePage() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/api/executive')
+    fetch(`${API_BASE}/executive`)
       .then(async (res) => {
         const data = await res.json()
         if (!res.ok) throw new Error(data.detail || 'Failed to load')

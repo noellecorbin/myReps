@@ -1,3 +1,5 @@
+export const API_BASE: string = import.meta.env.VITE_API_URL ?? '/api'
+
 export const GROUPS = [
   { key: 'TopPt1', label: 'Top 0.1%', color: '#7f1d1d' },
   { key: 'RemainingTop1', label: 'Next 0.9% (rest of top 1%)', color: '#dc2626' },

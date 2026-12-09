@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { GROUPS } from './utils'
+import { API_BASE, GROUPS } from './utils'
 
 interface WealthPoint {
   label: string
@@ -74,7 +74,7 @@ export default function WealthDivision({
     setError(false)
     setData(null)
     fetch(
-      `/api/wealth-division?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`
+      `${API_BASE}/wealth-division?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`
     )
       .then(async (res) => {
         const json = await res.json()

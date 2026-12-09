@@ -1,8 +1,8 @@
 type Tab = 'congress' | 'executive'
 
 interface NavProps {
-  tab: Tab
-  onTabChange: (tab: Tab) => void
+  readonly tab: Tab
+  readonly onTabChange: (tab: Tab) => void
 }
 
 function Nav({ tab, onTabChange }: NavProps) {

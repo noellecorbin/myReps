@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import WealthDivision from './WealthDivision'
-import { safeUrl } from './utils'
+import { API_BASE, safeUrl } from './utils'
 
 interface Term {
   chamber: string
@@ -83,7 +83,7 @@ export default function OfficialDetail({
     setLoading(true)
     setError(null)
     setOfficial(null)
-    fetch(`/api/official/${bioguide}`)
+    fetch(`${API_BASE}/official/${bioguide}`)
       .then(async (res) => {
         const data = await res.json()
         if (!res.ok) throw new Error(data.detail || 'Failed to load official')
