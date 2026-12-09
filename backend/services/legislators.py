@@ -90,5 +90,5 @@ async def ballotwatch_get(client: httpx.AsyncClient, path: str) -> dict | None:
 async def gather_bw(client: httpx.AsyncClient, bioguide: str):
     return await asyncio.gather(
         ballotwatch_get(client, f"/members/{bioguide}/stats"),
-        ballotwatch_get(client, f"/members/{bioguide}/votes?limit=25"),
+        ballotwatch_get(client, f"/members/{bioguide}/votes?limit=50"),
     )

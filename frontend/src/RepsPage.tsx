@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import OfficialDetail from './OfficialDetail'
+import ZipLookup from './components/ZipLookup'
 import { API_BASE, safeUrl } from './utils'
 
 interface Official {
@@ -73,21 +74,12 @@ function RepsPage() {
       <h1>Find Your Elected Officials</h1>
       <p className="subtitle">Enter a ZIP code to see your members of Congress.</p>
 
-      <form onSubmit={handleSubmit} className="search-form">
-        <input
-          type="text"
-          inputMode="numeric"
-          pattern="[0-9]{5}"
-          maxLength={5}
-          placeholder="ZIP code"
-          value={zip}
-          onChange={(e) => setZip(e.target.value.replace(/\D/g, '').slice(0, 5))}
-          required
-        />
-        <button type="submit" disabled={loading || zip.length !== 5}>
-          {loading ? 'Searching…' : 'Look up'}
-        </button>
-      </form>
+      <ZipLookup
+        zip={zip}
+        onZipChange={setZip}
+        loading={loading}
+        onSubmit={handleSubmit}
+      />
 
       {error && <p className="error">{error}</p>}
 

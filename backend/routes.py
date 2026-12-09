@@ -108,6 +108,8 @@ async def get_official(bioguide: str):
     if votes_resp:
         for v in votes_resp.get("data") or []:
             bill = v.get("bill") or {}
+            if not bill:
+                continue
             votes.append(
                 {
                     "date": v.get("voted_at"),

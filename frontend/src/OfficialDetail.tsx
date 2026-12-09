@@ -249,7 +249,7 @@ export default function OfficialDetail({
 
       <h3>Recent votes</h3>
       {official.recentVotes.length === 0 ? (
-        <p className="muted">No roll-call votes found for the current Congress.</p>
+        <p className="muted">No recent votes found for the current Congress.</p>
       ) : (
         <ul className="votes">
           {official.recentVotes.map((v, i) => (
