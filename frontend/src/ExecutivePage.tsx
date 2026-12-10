@@ -44,9 +44,9 @@ export default function ExecutivePage() {
       {officials && (
         <div className="cards">
           {officials.map((o) => (
-            <article key={o.name} className="card">
-              {o.photoUrl && (
-                <img src={o.photoUrl} alt={sanitize(o.name)} className="photo" loading="lazy" />
+            <article key={sanitize(o.name)} className="card">
+              {sanitize(o.photoUrl) && (
+                <img src={sanitize(o.photoUrl)} alt={sanitize(o.name)} className="photo" loading="lazy" />
               )}
               <div className="info">
                 <h3>{sanitize(o.name)}</h3>
@@ -55,13 +55,13 @@ export default function ExecutivePage() {
                   {sanitize(o.party)} · Term {sanitize(o.term)}
                 </p>
                 <div className="links">
-                  {o.officialWebsite && (
-                    <a href={o.officialWebsite} target="_blank" rel="noreferrer">
+                  {sanitize(o.officialWebsite) && (
+                    <a href={sanitize(o.officialWebsite)} target="_blank" rel="noreferrer">
                       WhiteHouse.gov
                     </a>
                   )}
-                  {o.wikipediaUrl && (
-                    <a href={o.wikipediaUrl} target="_blank" rel="noreferrer">
+                  {sanitize(o.wikipediaUrl) && (
+                    <a href={sanitize(o.wikipediaUrl)} target="_blank" rel="noreferrer">
                       Wikipedia
                     </a>
                   )}
