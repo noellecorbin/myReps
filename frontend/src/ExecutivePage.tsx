@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { API_BASE, safeUrl, sanitize } from './utils'
-import ExecutiveWealthChart from './ExecutiveWealthChart'
 
 interface ExecutiveOfficial {
   role: string
@@ -71,8 +70,6 @@ export default function ExecutivePage() {
           ))}
         </div>
       )}
-      <h3>Division of wealth, 1989–present</h3>
-      <ExecutiveWealthChart />
     </section>
   )
 }

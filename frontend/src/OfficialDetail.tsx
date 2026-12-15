@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import WealthDivision from './WealthDivision'
 import { API_BASE, safeUrl, sanitize } from './utils'
 
 interface Term {
@@ -66,8 +65,6 @@ function positionClass(p: string) {
   return 'pos-other'
 }
 
-const TODAY = new Date().toISOString().slice(0, 10)
-
 export default function OfficialDetail({
   bioguide,
   onBack,
@@ -113,16 +110,6 @@ export default function OfficialDetail({
 
   const stats = official.votingStats
 
-  const serviceStart = official.terms.length
-    ? official.terms.reduce((min, t) => (t.start < min ? t.start : min), official.terms[0].start)
-    : null
-  const serviceEnd = official.terms.length
-    ? official.terms.reduce(
-        (max, t) => ((t.end ?? TODAY) > max ? (t.end ?? TODAY) : max),
-        official.terms[0].end ?? TODAY
-      )
-    : null
-
   return (
     <section className="detail">
       <button className="back" onClick={onBack}>
@@ -138,10 +125,9 @@ export default function OfficialDetail({
           <p className="role">
             {sanitize(official.role)}
             {official.district === 0
-              ? ' (At-Large)'
-              : official.district != null
-                ? `, District ${sanitize(official.district)}`
-                : ''}
+              && ' (At-Large)'}
+            {official.district != null
+                && `, District ${sanitize(official.district)}`}
             {' — '}
             {sanitize(official.state)}
           </p>
@@ -227,13 +213,6 @@ export default function OfficialDetail({
           ))}
         </tbody>
       </table>
-
-      {serviceStart && serviceEnd && (
-        <>
-          <h3>Division of wealth during service</h3>
-          <WealthDivision start={serviceStart} end={serviceEnd} />
-        </>
-      )}
 
       {stats && (
         <>

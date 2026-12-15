@@ -107,23 +107,22 @@ function RepsPage() {
                 }}
               >
                 {o.photoUrl && (
-                  <img src={o.photoUrl} alt={sanitize(o.name)} className="photo" loading="lazy" />
+                  <img src={sanitize(o.photoUrl)} alt={sanitize(o.name)} className="photo" loading="lazy" />
                 )}
                 <div className="info">
                   <h3>{sanitize(o.name)}</h3>
                   <p className="role">
                     {sanitize(o.role)}
                     {o.district === 0
-                      ? ' (At-Large)'
-                      : o.district !== null && o.district !== undefined
-                        ? `, District ${sanitize(o.district)}`
-                        : ''}
+                      && ' (At-Large)'}
+                    {o.district !== null && o.district !== undefined
+                        && `, District ${sanitize(o.district)}`}
                   </p>
                   {o.party && <p className="party">{sanitize(o.party)}</p>}
                   <div className="links">
                     {o.officialWebsite && (
                       <a
-                        href={o.officialWebsite}
+                        href={sanitize(o.officialWebsite)}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
@@ -133,7 +132,7 @@ function RepsPage() {
                     )}
                     {o.contactUrl && (
                       <a
-                        href={o.contactUrl}
+                        href={sanitize(o.contactUrl)}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}

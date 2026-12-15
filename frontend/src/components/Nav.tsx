@@ -1,4 +1,4 @@
-type Tab = 'congress' | 'executive' | 'sources'
+type Tab = 'congress' | 'executive' | 'demographics' | 'sources'
 
 interface NavProps {
   readonly tab: Tab
@@ -19,6 +19,12 @@ function Nav({ tab, onTabChange }: NavProps) {
         onClick={() => onTabChange('executive')}
       >
         Executive
+      </button>
+      <button
+        className={`tab${tab === 'demographics' ? ' active' : ''}`}
+        onClick={() => onTabChange('demographics')}
+      >
+        Demographics
       </button>
       <button
         className={`tab${tab === 'sources' ? ' active' : ''}`}

@@ -15,11 +15,12 @@ pages).
 ## Structure
 
 - `src/App.tsx` — entry component, tab navigation, ZIP search form
-- `src/ExecutivePage.tsx` — executive branch page (president/VP cards + wealth chart)
-- `src/ExecutiveWealthChart.tsx` — stacked-area chart of wealth-share history with presidential term bands
-- `src/OfficialDetail.tsx` — member profile page (terms, voting record, wealth during service)
-- `src/WealthDivision.tsx` — line chart + summary table for a given service period
-- `src/utils.ts` — shared helpers (`safeUrl`, `GROUPS` wealth-group definitions)
+- `src/ExecutivePage.tsx` — executive branch page (president/VP cards)
+- `src/DemographicsPage.tsx` — demographics tab page (wealth-division chart)
+- `src/components/WealthDecadeChart.tsx` — grouped bar chart of wealth-group shares averaged by decade
+- `src/WealthChart.tsx` — fetches the full wealth-division series and renders `WealthDecadeChart`
+- `src/OfficialDetail.tsx` — member profile page (terms, voting record)
+- `src/utils.ts` — shared helpers (`safeUrl`, `WEALTH_SPLIT` group definitions, `sumShares`, `decadeAverages`)
 - `src/App.css` — all styles (plain CSS, no framework)
 
 ## Conventions

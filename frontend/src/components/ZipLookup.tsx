@@ -3,12 +3,12 @@ export default function ZipLookup({
   onZipChange,
   loading,
   onSubmit,
-}: {
+}: Readonly<{
   zip: string
   onZipChange: (zip: string) => void
   loading: boolean
   onSubmit: (e: React.SubmitEvent) => void
-}) {
+}>) {
   return (
     <form onSubmit={onSubmit} className="search-form">
       <input
