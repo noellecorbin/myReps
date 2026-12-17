@@ -1,8 +1,10 @@
 # Frontend
 
-React 19 + TypeScript + Vite app. No router — view switching is done with local
-state in `App.tsx` (a `tab` state toggles between the Congress and Executive
-pages).
+React 19 + TypeScript + Vite app with Redux Toolkit (`src/store.ts` — `app`
+slice holds `tab` and `zip`; typed `useAppSelector`/`useAppDispatch` hooks).
+View switching is driven by the `tab` state in the store. `ZipLookup` keeps a
+local draft seeded from `app.zip` and only dispatches `setZip` once 5 digits
+are entered, so the last complete ZIP survives tab switches.
 
 ## Commands
 
@@ -15,6 +17,7 @@ pages).
 ## Structure
 
 - `src/App.tsx` — entry component, tab navigation, ZIP search form
+- `src/store.ts` — Redux Toolkit store (`app` slice: `tab`, `zip`) and typed hooks
 - `src/ExecutivePage.tsx` — executive branch page (president/VP cards)
 - `src/DemographicsPage.tsx` — demographics tab page (wealth-division chart)
 - `src/components/WealthDecadeChart.tsx` — grouped bar chart of wealth-group shares averaged by decade

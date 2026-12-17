@@ -2,6 +2,7 @@ import { useState } from 'react'
 import OfficialDetail from './OfficialDetail'
 import ZipLookup from './components/ZipLookup'
 import { API_BASE, safeUrl, sanitize } from './utils'
+import { useAppSelector } from './store'
 
 interface Official {
   bioguide: string | null
@@ -28,7 +29,7 @@ interface OfficialsResponse {
 }
 
 function RepsPage() {
-  const [zip, setZip] = useState('')
+  const zip = useAppSelector((s) => s.app.zip)
   const [result, setResult] = useState<OfficialsResponse | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -74,12 +75,7 @@ function RepsPage() {
       <h1>Find Your Elected Officials</h1>
       <p className="subtitle">Enter a ZIP code to see your members of Congress.</p>
 
-      <ZipLookup
-        zip={zip}
-        onZipChange={setZip}
-        loading={loading}
-        onSubmit={handleSubmit}
-      />
+      <ZipLookup loading={loading} onSubmit={handleSubmit} />
 
       {error && <p className="error">{sanitize(error)}</p>}
 

@@ -1,14 +1,23 @@
+import { useState } from 'react'
+import { setZip, useAppDispatch, useAppSelector } from '../store'
+
 export default function ZipLookup({
-  zip,
-  onZipChange,
   loading,
   onSubmit,
 }: Readonly<{
-  zip: string
-  onZipChange: (zip: string) => void
   loading: boolean
   onSubmit: (e: React.SubmitEvent) => void
 }>) {
+  const storedZip = useAppSelector((s) => s.app.zip)
+  const dispatch = useAppDispatch()
+  const [zip, setZipLocal] = useState(storedZip)
+
+  function handleChange(raw: string) {
+    const digits = raw.replace(/\D/g, '').slice(0, 5)
+    setZipLocal(digits)
+    if (digits.length >= 5) dispatch(setZip(digits))
+  }
+
   return (
     <form onSubmit={onSubmit} className="search-form">
       <input
@@ -18,7 +27,7 @@ export default function ZipLookup({
         maxLength={5}
         placeholder="ZIP code"
         value={zip}
-        onChange={(e) => onZipChange(e.target.value.replace(/\D/g, '').slice(0, 5))}
+        onChange={(e) => handleChange(e.target.value)}
         required
       />
       <button type="submit" disabled={loading || zip.length !== 5}>

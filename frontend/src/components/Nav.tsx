@@ -1,4 +1,4 @@
-type Tab = 'congress' | 'executive' | 'demographics' | 'sources'
+import type { Tab } from '../store'
 
 interface NavProps {
   readonly tab: Tab
