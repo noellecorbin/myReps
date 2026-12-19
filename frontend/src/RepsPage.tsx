@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import {useEffect, useState} from 'react'
 import OfficialDetail from './OfficialDetail'
 import ZipLookup from './components/ZipLookup'
 import { API_BASE, safeUrl, sanitize } from './utils'
@@ -34,13 +34,25 @@ function RepsPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
+  const [componentZip, setComponentZip] = useState<string | null>(null)
 
-  async function handleSubmit(e: React.SubmitEvent) {
-    e.preventDefault()
-    setLoading(true)
-    setError(null)
-    setResult(null)
-    setSelected(null)
+  useEffect(() => {
+    if (zip.length !== 5) {
+      setLoading(false)
+      setError(null)
+      setResult(null)
+      setSelected(null)
+      return
+    }
+    if (zip !== componentZip) {
+      getRepsAction().
+      catch((e) => setError(e.message || 'Could not reach the server.'))
+        .finally(() => setLoading(false))
+      setComponentZip(zip)
+    }
+  }, [zip])
+
+  async function getRepsAction() {
     try {
       const res = await fetch(`${API_BASE}/officials?zip=${encodeURIComponent(zip)}`)
       const data = await res.json()
@@ -75,7 +87,7 @@ function RepsPage() {
       <h1>Find Your Elected Officials</h1>
       <p className="subtitle">Enter a ZIP code to see your members of Congress.</p>
 
-      <ZipLookup loading={loading} onSubmit={handleSubmit} />
+      <ZipLookup loading={loading} />
 
       {error && <p className="error">{sanitize(error)}</p>}
 

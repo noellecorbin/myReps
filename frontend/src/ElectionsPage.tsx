@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { API_BASE, safeUrl, sanitize } from './utils'
 import { useAppSelector } from './store'
+import ZipLookup from "./components/ZipLookup.tsx";
 
 interface Candidate {
   name: string
@@ -45,6 +46,7 @@ export default function ElectionsPage() {
   const zip = useAppSelector((s) => s.app.zip)
   const [data, setData] = useState<ElectionsResponse | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [componentZip, setComponentZip] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
@@ -53,6 +55,13 @@ export default function ElectionsPage() {
       setError(null)
       return
     }
+    if (zip !== componentZip) {
+      getElectionsAction(zip)
+      setComponentZip(zip)
+    }
+  }, [zip])
+
+  function getElectionsAction(zip: string) {
     setLoading(true)
     setError(null)
     setData(null)
@@ -64,20 +73,20 @@ export default function ElectionsPage() {
       })
       .catch((e) => setError(e.message || 'Could not reach the server.'))
       .finally(() => setLoading(false))
-  }, [zip])
+  }
 
   return (
     <section>
       <h1>Upcoming Elections</h1>
+      <p className="subtitle">Enter a ZIP code to see your upcoming elections.</p>
+
+      <ZipLookup loading={loading}  />
+
+      {error && <p className="error">{sanitize(error)}</p>}
       <p className="subtitle">
         Elections scheduled for ZIP code {sanitize(zip) || '—'}.
       </p>
 
-      {zip.length !== 5 && (
-        <p className="muted">
-          Enter a ZIP code on the Congress tab to see upcoming elections.
-        </p>
-      )}
       {loading && <p className="muted">Loading elections…</p>}
       {error && <p className="error">{sanitize(error)}</p>}
 

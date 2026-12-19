@@ -3,10 +3,8 @@ import { setZip, useAppDispatch, useAppSelector } from '../store'
 
 export default function ZipLookup({
   loading,
-  onSubmit,
 }: Readonly<{
   loading: boolean
-  onSubmit: (e: React.SubmitEvent) => void
 }>) {
   const storedZip = useAppSelector((s) => s.app.zip)
   const dispatch = useAppDispatch()
@@ -19,7 +17,7 @@ export default function ZipLookup({
   }
 
   return (
-    <form onSubmit={onSubmit} className="search-form">
+    <form className="search-form">
       <input
         type="text"
         inputMode="numeric"
@@ -29,10 +27,8 @@ export default function ZipLookup({
         value={zip}
         onChange={(e) => handleChange(e.target.value)}
         required
+        disabled={loading}
       />
-      <button type="submit" disabled={loading || zip.length !== 5}>
-        {loading ? 'Searching…' : 'Look up'}
-      </button>
     </form>
   )
 }

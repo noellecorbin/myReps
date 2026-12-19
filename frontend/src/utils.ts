@@ -3,10 +3,10 @@ import DOMPurify from 'dompurify'
 export const API_BASE: string = import.meta.env.VITE_API_URL ?? '/api'
 
 export const WEALTH_SPLIT = [
-  { key: 'Top1', label: 'Top 1%', color: '#7f1d1d', keys: ['TopPt1', 'RemainingTop1'] },
-  { key: 'Next9', label: 'Next 9% (rest of top 10%)', color: '#dc2626', keys: ['Next9'] },
-  { key: 'Next40', label: '50th–90th pct', color: '#2563eb', keys: ['Next40'] },
-  { key: 'Bottom50', label: 'Bottom 50%', color: '#16a34a', keys: ['Bottom50'] },
+  { key: 'Top1', label: 'Top 1%', color: 'var(--color-secondary-dark)', keys: ['TopPt1', 'RemainingTop1'] },
+  { key: 'Next9', label: 'Next 9% (rest of top 10%)', color: 'var(--color-secondary)', keys: ['Next9'] },
+  { key: 'Next40', label: '50th–90th pct', color: 'var(--color-info)', keys: ['Next40'] },
+  { key: 'Bottom50', label: 'Bottom 50%', color: 'var(--color-success)', keys: ['Bottom50'] },
 ] as const
 
 export function sumShares(

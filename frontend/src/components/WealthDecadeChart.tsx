@@ -63,7 +63,7 @@ export default function WealthDecadeChart({ points }: { points: WealthPoint[] })
                 y={y(v)}
                 width={barW}
                 height={y0 - y(v)}
-                fill={s.color}
+                style={{ fill: s.color }}
               >
                 <title>{`${s.label}: ${v.toFixed(1)}% (${d.decade}s)`}</title>
               </rect>

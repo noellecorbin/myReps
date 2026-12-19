@@ -30,7 +30,7 @@ function App() {
       {tab === 'demographics' && (
           <DemographicsPage />
       )}
-      {(tab === 'congress' || !isNil(tab)) && (
+      {(tab === 'congress' || isNil(tab)) && (
         <RepsPage />
       )}
       <Footer />
