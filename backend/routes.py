@@ -13,6 +13,7 @@ from services.demographics import (
     lookup_geography,
     official_demographics,
 )
+from services.elections import get_upcoming_elections
 from services.executives import PRESIDENTS, list_executive_officials
 from services.legislators import (
     build_term_history,
@@ -213,6 +214,14 @@ async def get_wealth_division(
         "presidents": PRESIDENTS,
         "source": "https://www.federalreserve.gov/releases/z1/dataviz/dfa/",
     }
+
+
+@router.get("/api/elections")
+async def get_elections(zip: str = Query(..., min_length=5, max_length=10)):
+    zip_code = zip.strip()
+    if not zip_code.isdigit():
+        raise HTTPException(status_code=400, detail="ZIP code must contain only digits")
+    return await get_upcoming_elections(zip_code)
 
 
 @router.get("/api/executive")

@@ -24,6 +24,7 @@ This repository is a Python backend built with **FastAPI**. Read these conventio
 - **Dependency Injection:** Use `Annotated[Service, Depends(get_service)]` syntax for FastAPI dependencies.
 - **Error Handling:** Raise `HTTPException` in routers or custom domain exceptions mapped via exception handlers in `app/main.py`. Never fail silently in background tasks.
 - **Environment Variables:** Never hardcode secrets. Add new variables to `.env.example` and `app/core/config.py`.
+- `GOOGLE_CIVIC_API_KEY` — required for `/api/elections` (Google Civic Information API); the endpoint returns 503 without it.
 
 ## Development & Verification Commands
 Before finishing any task or opening a PR, run the following checks and ensure they pass:

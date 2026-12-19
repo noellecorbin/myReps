@@ -20,6 +20,7 @@ are entered, so the last complete ZIP survives tab switches.
 - `src/store.ts` — Redux Toolkit store (`app` slice: `tab`, `zip`) and typed hooks
 - `src/ExecutivePage.tsx` — executive branch page (president/VP cards)
 - `src/DemographicsPage.tsx` — demographics tab page (wealth-division chart)
+- `src/ElectionsPage.tsx` — elections tab page (upcoming elections for the stored ZIP: candidates + ballot questions)
 - `src/components/WealthDecadeChart.tsx` — grouped bar chart of wealth-group shares averaged by decade
 - `src/WealthChart.tsx` — fetches the full wealth-division series and renders `WealthDecadeChart`
 - `src/OfficialDetail.tsx` — member profile page (terms, voting record)

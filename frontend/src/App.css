@@ -388,6 +388,50 @@
   color: #555;
 }
 
+/* Elections page */
+.election-card {
+  display: block;
+}
+
+.election-name {
+  margin: 0 0 0.15rem;
+  font-size: 1.15rem;
+}
+
+.election-date {
+  margin: 0 0 1rem;
+}
+
+.contest {
+  border-top: 1px solid #eee;
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.contest-office {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.candidate-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.candidate-list li {
+  padding: 0.2rem 0;
+  font-size: 0.95rem;
+}
+
+.measures h4 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #666;
+}
+
 @media (max-width: 600px) {
   .detail-header {
     flex-direction: column;

@@ -3,7 +3,7 @@ import type { PayloadAction } from '@reduxjs/toolkit'
 import { useDispatch, useSelector } from 'react-redux'
 import type { TypedUseSelectorHook } from 'react-redux'
 
-export type Tab = 'congress' | 'executive' | 'demographics' | 'sources'
+export type Tab = 'congress' | 'elections' | 'executive' | 'demographics' | 'sources'
 
 interface AppState {
   tab: Tab

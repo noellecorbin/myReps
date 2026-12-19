@@ -253,20 +253,6 @@ a:hover {
   margin: 0 auto 0.5rem;
 }
 
-.footer-logo-script {
-  font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive;
-  font-size: 34px;
-  fill: var(--color-secondary);
-}
-
-.footer-logo-bold {
-  font-family: var(--font-sans);
-  font-size: 30px;
-  font-weight: 800;
-  fill: var(--color-primary);
-  letter-spacing: 0.5px;
-}
-
 .footer-note {
   font-size: var(--text-sm);
   margin: 0;

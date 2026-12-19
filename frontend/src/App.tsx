@@ -3,6 +3,7 @@ import Nav from './components/Nav'
 import Footer from './components/Footer'
 import ExecutivePage from './ExecutivePage'
 import DemographicsPage from './DemographicsPage'
+import ElectionsPage from './ElectionsPage'
 import RepsPage from './RepsPage'
 import SourcesPage from './SourcesPage'
 import { setTab, useAppDispatch, useAppSelector } from './store'
@@ -17,6 +18,9 @@ function App() {
     <main className="page">
       <Header />
       <Nav tab={tab} onTabChange={(t) => dispatch(setTab(t))} />
+      {tab === 'elections' && (
+          <ElectionsPage />
+      )}
       {tab ===  'executive' && (
           <ExecutivePage />
       )}

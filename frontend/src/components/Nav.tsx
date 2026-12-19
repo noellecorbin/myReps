@@ -15,6 +15,12 @@ function Nav({ tab, onTabChange }: NavProps) {
         Congress (federal)
       </button>
       <button
+        className={`tab${tab === 'elections' ? ' active' : ''}`}
+        onClick={() => onTabChange('elections')}
+      >
+        Elections
+      </button>
+      <button
         className={`tab${tab === 'executive' ? ' active' : ''}`}
         onClick={() => onTabChange('executive')}
       >
