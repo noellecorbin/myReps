@@ -9,14 +9,20 @@ are entered, so the last complete ZIP survives tab switches.
 ## Commands
 
 - `npm run dev` — dev server (proxies `/api` to `http://localhost:8000`, so the
-  FastAPI backend must be running for data to load)
-- `npm run build` — typecheck (`tsc -b`) + production build into `dist/`
+  FastAPI backend must be running for data to load). Client-only, no SSR.
+- `npm run build` — typecheck (`tsc -b`) + client build into `dist/` + SSR bundle
+  into `dist/server/`
+- `npm run start` — production SSR server (`server.mjs`, port 3000, proxies
+  `/api` to `API_URL` or `http://localhost:8000`)
 - `npm run lint` — oxlint
 - `npm run preview` — serve the production build locally
 
 ## Structure
 
 - `src/App.tsx` — entry component, tab navigation, ZIP search form
+- `src/entry-server.tsx` — SSR entry (`renderToString` of the app for `server.mjs`)
+- `server.mjs` — zero-dependency Node SSR server: serves `dist/`, renders
+  `index.html` via the SSR bundle, proxies `/api` to the backend
 - `src/store.ts` — Redux Toolkit store (`app` slice: `tab`, `zip`) and typed hooks
 - `src/ExecutivePage.tsx` — executive branch page (president/VP cards)
 - `src/DemographicsPage.tsx` — demographics tab page (wealth-division chart)
