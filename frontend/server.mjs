@@ -1,29 +1,13 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
-import { extname, join, normalize, dirname } from 'node:path'
+import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import st from 'st'
 import { render } from './dist/server/entry-server.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), 'dist')
 const port = Number(process.env.PORT) || 3000
 const apiTarget = process.env.API_URL ?? 'http://localhost:8000'
-
-const MIME = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.ico': 'image/x-icon',
-  '.json': 'application/json',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
-  '.txt': 'text/plain; charset=utf-8',
-}
 
 // Request headers safe to forward to the backend.
 const PROXY_REQ_HEADERS = ['content-type', 'accept']
@@ -44,6 +28,16 @@ function send(res, status, body, contentType = 'text/plain; charset=utf-8') {
   })
   res.end(body)
 }
+
+// st handles path normalization and rejects traversal attempts itself;
+// index:false because '/' is served by serveIndex (SSR), dot:false keeps
+// dotfiles private, passthrough:true lets us return our own 404.
+const serveStatic = st({
+  path: root,
+  index: false,
+  dot: false,
+  passthrough: true,
+})
 
 async function proxyApi(req, res) {
   const url = new URL(req.url, 'http://localhost')
@@ -77,19 +71,6 @@ async function proxyApi(req, res) {
   }
 }
 
-async function serveStatic(pathname, res) {
-  const file = normalize(join(root, pathname))
-  if (!file.startsWith(root)) {
-    return send(res, 403, 'Forbidden')
-  }
-  try {
-    const data = await readFile(file)
-    return send(res, 200, data, MIME[extname(file)] ?? 'application/octet-stream')
-  } catch {
-    return send(res, 404, 'Not found')
-  }
-}
-
 async function serveIndex(res) {
   const template = await readFile(join(root, 'index.html'), 'utf8')
   const appHtml = render()
@@ -102,7 +83,11 @@ createServer(async (req, res) => {
     const { pathname } = new URL(req.url, 'http://localhost')
     if (pathname.startsWith('/api/')) return await proxyApi(req, res)
     if (pathname === '/' || pathname === '/index.html') return await serveIndex(res)
-    return await serveStatic(pathname, res)
+    // st writes its own headers, so set the security headers on res first.
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      res.setHeader(name, value)
+    }
+    return serveStatic(req, res, () => send(res, 404, 'Not found'))
   } catch (err) {
     console.error(err)
     send(res, 500, 'Internal server error')
