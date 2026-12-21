@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { extname, join, normalize, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { render } from './dist/server/entry-server.js'
+import DOMPurify from 'dompurify'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), 'dist')
 const port = Number(process.env.PORT) || 3000
@@ -41,7 +42,7 @@ async function proxyApi(req, res) {
     res.writeHead(upstream.status, {
       'content-type': upstream.headers.get('content-type') ?? 'application/json',
     })
-    res.end(data)
+    DOMPurify.sanitize(res.end(data))
   } catch {
     res.writeHead(502, { 'content-type': 'application/json' })
     res.end(JSON.stringify({ detail: 'Backend unavailable' }))
@@ -57,7 +58,7 @@ async function serveStatic(pathname, res) {
   try {
     const data = await readFile(file)
     res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' })
-    return res.end(data)
+    return DOMPurify.sanitize(res.end(data))
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain' })
     return res.end('Not found')
