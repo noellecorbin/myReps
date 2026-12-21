@@ -1,7 +1,10 @@
 # Frontend
 
 React 19 + TypeScript + Vite app with Redux Toolkit (`src/store.ts` — `app`
-slice holds `tab` and `zip`; typed `useAppSelector`/`useAppDispatch` hooks).
+slice holds `tab` and `zip`; typed `useAppSelector`/`useAppDispatch` hooks)
+and Chakra UI v3 (custom theme in `src/defineConfig.tsx` translating
+`theme.css` tokens; `system` wraps the app in both `main.tsx` and
+`entry-server.tsx`).
 View switching is driven by the `tab` state in the store. `ZipLookup` keeps a
 local draft seeded from `app.zip` and only dispatches `setZip` once 5 digits
 are entered, so the last complete ZIP survives tab switches.
@@ -24,6 +27,7 @@ are entered, so the last complete ZIP survives tab switches.
 - `server.mjs` — zero-dependency Node SSR server: serves `dist/`, renders
   `index.html` via the SSR bundle, proxies `/api` to the backend
 - `src/store.ts` — Redux Toolkit store (`app` slice: `tab`, `zip`) and typed hooks
+- `src/defineConfig.tsx` — Chakra UI v3 theme (`defineConfig` tokens mirroring `theme.css`) exported as `system`
 - `src/ExecutivePage.tsx` — executive branch page (president/VP cards)
 - `src/DemographicsPage.tsx` — demographics tab page (wealth-division chart)
 - `src/ElectionsPage.tsx` — elections tab page (upcoming elections for the stored ZIP: candidates + ballot questions)

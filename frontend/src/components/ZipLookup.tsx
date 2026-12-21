@@ -1,4 +1,7 @@
+"use client"
+
 import { useState } from 'react'
+import { Field, Input } from "@chakra-ui/react"
 import { setZip, useAppDispatch, useAppSelector } from '../store'
 
 export default function ZipLookup({
@@ -18,17 +21,24 @@ export default function ZipLookup({
 
   return (
     <form className="search-form">
-      <input
-        type="text"
-        inputMode="numeric"
-        pattern="[0-9]{5}"
-        maxLength={5}
-        placeholder="ZIP code"
-        value={zip}
-        onChange={(e) => handleChange(e.target.value)}
-        required
-        disabled={loading}
-      />
+      <Field.Root invalid={false}>
+        <Field.Label>Zip Code</Field.Label>
+        <Input
+          placeholder="xxxxx"
+          type="text"
+          inputMode="numeric"
+          pattern="[0-9]{5}"
+          maxLength={5}
+          value={zip}
+          onChange={(e) => handleChange(e.target.value)}
+          required
+          disabled={loading}
+        />
+        <Field.ErrorText width="full">
+          <Field.ErrorIcon />
+          Invalid Zip Code
+        </Field.ErrorText>
+      </Field.Root>
     </form>
   )
 }

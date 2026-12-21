@@ -44,7 +44,7 @@ export function decadeAverages(
     { sums: Record<string, number>; counts: Record<string, number> }
   >()
   for (const p of points) {
-    const year = parseInt(p.start.slice(0, 4), 10)
+    const year = Number.parseInt(p.start.slice(0, 4), 10)
     if (Number.isNaN(year)) continue
     const decade = Math.floor(year / 10) * 10
     const bucket = buckets.get(decade) ?? { sums: {}, counts: {} }
